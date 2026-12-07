@@ -54,7 +54,7 @@
     .video-wrapper {
       position: relative;
       width: 100%;
-      padding-bottom: 56.25%; /* 16:9 비율 */
+      padding-bottom: 56.25%;
       border-radius: 12px;
       overflow: hidden;
       background-color: #000000;
@@ -85,7 +85,6 @@
       gap: 16px;
     }
 
-    /* 화면이 매우 좁은 모바일(560px 이하)에서는 1열로 자동 정렬 */
     @media (max-width: 560px) {
       .doc-grid {
         grid-template-columns: 1fr !important;
@@ -99,12 +98,14 @@
       background-color: #ffffff;
       border-radius: 16px;
       padding: 22px 20px;
-      text-decoration: none;
+      text-align: left;
+      cursor: pointer;
       color: #191f28;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
       border: 1px solid rgba(0, 0, 0, 0.04);
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-      min-height: 110px;
+      min-height: 115px;
+      font-family: inherit;
     }
 
     .doc-card:hover {
@@ -117,16 +118,31 @@
       transform: scale(0.99);
     }
 
+    .doc-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      width: 100%;
+    }
+
     .doc-badge {
       display: inline-block;
-      align-self: flex-start;
       font-size: 12px;
       font-weight: 600;
       color: #3182f6;
       background-color: #eef6ff;
       padding: 4px 10px;
       border-radius: 8px;
-      margin-bottom: 10px;
+    }
+
+    .doc-count-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #6b7684;
+      background-color: #f2f4f6;
+      padding: 3px 8px;
+      border-radius: 6px;
     }
 
     .doc-title {
@@ -166,38 +182,46 @@
 
   <script>
     // =================================================================
-    // [설정 영역] 이 부분만 수정하면 제목, 영상, 행/열, 문서 박스가 자동 반영됩니다.
+    // [설정 영역] 이 부분만 수정하면 제목, 영상, 행/열, 문서 뷰어가 자동 반영됩니다.
     // =================================================================
     const CONFIG = {
-      // 1. 페이지 상단 제목 및 부제목 (부제목이 필요 없으면 "" 로 비워두세요)
       title: "업무 안내 및 문서 뷰어 모음",
-      subtitle: "상단 영상을 확인한 뒤 아래 문서를 선택해 열람하세요.",
+      subtitle: "상단 영상을 확인한 뒤 아래 문서를 선택하면 새 창에서 뷰어가 열립니다.",
 
-      // 2. 맨 위 영상 설정
-      // - 유튜브 URL (일반 링크, 공유 링크 youtu.be, 쇼츠 모두 자동 변환됨)
-      // - 또는 같은 폴더에 올린 직접 재생 영상 파일명 (예: "intro.mp4")
+      // 맨 위 영상 설정 (유튜브 주소 또는 같은 폴더 내 .mp4 파일명)
       video: {
         url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
         caption: "안내 영상 제목을 여기에 입력하세요"
       },
 
-      // 3. 하단 문서 박스 열(Column) 개수 설정 (기본 2열 -> 3열로 바꾸려면 3으로 수정)
+      // 하단 문서 박스 열(Column) 개수 (기본 2열)
       columns: 2,
 
-      // 4. 문서 뷰어 URL 박스 목록 (기본 2개 = 1행 2열)
-      // 아래 { ... } 블록을 복사해서 추가하면 자동으로 다음 행(2행, 3행...)이 생성됩니다.
+      // 문서 뷰어 박스 목록
+      // - viewerTitle: 새 창 뷰어 맨 위에 표시될 큰 문서 제목 (비워두면 카드 title이 표시됨)
+      // - viewerSubtitle: 뷰어 맨 위 제목 옆/아래 보조 안내 문구 (필요 없으면 "" 로 비워두세요)
+      // - files: 1개 등록 시 정중앙 배치 / 2개 등록 시 좌·우 양쪽 분할 배치
       documents: [
         {
           badge: "문서 01",
-          title: "첫 번째 문서 뷰어 제목",
-          desc: "문서에 대한 간단한 설명 (필요 없으면 비워두세요)",
-          url: "https://example.com/doc1"
+          title: "개인회생 신청서 양식 보기",
+          desc: "문서가 1개 등록되어 새 창 정중앙에서 열립니다.",
+          viewerTitle: "2026년 개인회생 개시신청서 표준 양식",
+          viewerSubtitle: "인쇄 또는 다운로드 후 빈칸을 작성해 주세요.",
+          files: [
+            { name: "신청서 양식.pdf", url: "doc1.pdf" }
+          ]
         },
         {
           badge: "문서 02",
-          title: "두 번째 문서 뷰어 제목",
-          desc: "클릭 시 새 창에서 문서 뷰어가 열립니다",
-          url: "https://example.com/doc2"
+          title: "원본 · 작성예시 양쪽 비교하기",
+          desc: "문서가 2개 등록되어 새 창 좌·우 양쪽에서 동시에 열립니다.",
+          viewerTitle: "재산목록 빈 양식(좌) 및 작성 예시(우)",
+          viewerSubtitle: "우측 작성 예시를 참고하여 좌측 양식을 확인하세요.",
+          files: [
+            { name: "1. 재산목록 빈 양식", url: "doc2_left.pdf" },
+            { name: "2. 재산목록 작성 예시", url: "doc2_right.pdf" }
+          ]
         }
       ]
     };
@@ -212,7 +236,7 @@
       subtitleEl.style.display = "none";
     }
 
-    // 2. 영상 렌더링 (유튜브 주소 자동 임베드 변환 및 MP4 직접 재생 지원)
+    // 2. 영상 렌더링
     const videoWrapper = document.getElementById("videoWrapper");
     const videoUrl = CONFIG.video.url.trim();
 
@@ -228,7 +252,6 @@
     } else if (videoUrl.match(/\.(mp4|webm|ogg)$/i)) {
       videoWrapper.innerHTML = `<video src="${videoUrl}" controls playsinline></video>`;
     } else {
-      // 구글 드라이브 미리보기 링크 등 기타 임베드 URL 대응
       videoWrapper.innerHTML = `<iframe src="${videoUrl}" title="영상 플레이어" allowfullscreen></iframe>`;
     }
 
@@ -239,21 +262,223 @@
       captionEl.style.display = "none";
     }
 
-    // 3. 하단 문서 박스 및 열(Column) 수 렌더링
+    // 3. 상대 경로를 새 창에서도 깨지지 않는 절대 경로로 변환
+    function resolveAbsoluteUrl(rawUrl) {
+      try {
+        return new URL(rawUrl, window.location.href).href;
+      } catch (e) {
+        return rawUrl;
+      }
+    }
+
+    // 4. 새 창 문서 뷰어 실행 함수
+    function openDocumentViewer(docItem) {
+      const files = (docItem.files || []).slice(0, 2);
+      if (files.length === 0) {
+        alert("연결된 문서 파일이 없습니다.");
+        return;
+      }
+
+      const viewerWin = window.open("", "_blank");
+      if (!viewerWin) {
+        alert("팝업 차단을 해제한 뒤 다시 클릭해 주세요.");
+        return;
+      }
+
+      const isDual = files.length === 2;
+      const topMainTitle = docItem.viewerTitle || docItem.title || "문서 뷰어";
+      const topSubTitle = docItem.viewerSubtitle || "";
+
+      const panelsHtml = files.map((file) => {
+        const absUrl = resolveAbsoluteUrl(file.url);
+        const isImage = /\.(png|jpe?g|gif|webp|svg)$/i.test(file.url);
+
+        const contentHtml = isImage
+          ? `<div class="img-scroll"><img src="${absUrl}" alt="${file.name}" /></div>`
+          : `<iframe src="${absUrl}" title="${file.name}"></iframe>`;
+
+        return `
+          <div class="viewer-pane">
+            <div class="pane-header">
+              <span class="pane-title">${file.name || "문서 뷰어"}</span>
+              <a class="pane-ext" href="${absUrl}" target="_blank" rel="noopener noreferrer">원본 열기 ↗</a>
+            </div>
+            <div class="pane-body">
+              ${contentHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const viewerHtml = `<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${topMainTitle}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+      background-color: #1e2229;
+      color: #f9fafb;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    /* 문서 뷰어 맨 위 제목 영역 */
+    .top-bar {
+      min-height: 64px;
+      background-color: #14171c;
+      border-bottom: 1px solid #2d333d;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      flex-shrink: 0;
+      gap: 16px;
+    }
+    .top-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .top-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.3px;
+    }
+    .top-subtitle {
+      font-size: 13px;
+      color: #9ea6b2;
+    }
+    .close-btn {
+      background-color: #2d333d;
+      color: #e5e8eb;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .close-btn:hover { background-color: #3e4654; }
+
+    /* 핵심 레이아웃: 1개일 때는 정중앙(max-width 960px), 2개일 때는 양쪽 50:50 분할 */
+    .workspace {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      padding: 14px;
+      overflow: hidden;
+    }
+    .viewer-pane {
+      display: flex;
+      flex-direction: column;
+      background-color: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      width: ${isDual ? "50%" : "100%"};
+      max-width: ${isDual ? "none" : "960px"};
+      height: 100%;
+    }
+    .pane-header {
+      height: 40px;
+      background-color: #f8f9fa;
+      border-bottom: 1px solid #e5e8eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      color: #191f28;
+      flex-shrink: 0;
+    }
+    .pane-title {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .pane-ext {
+      font-size: 12px;
+      color: #3182f6;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .pane-body {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      background-color: #525659;
+      overflow: hidden;
+    }
+    .pane-body iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .img-scroll {
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px;
+      background-color: #2b2f36;
+    }
+    .img-scroll img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+    @media (max-width: 768px) {
+      .workspace { flex-direction: column; overflow-y: auto; }
+      .viewer-pane { width: 100%; min-height: 70vh; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-title-group">
+      <div class="top-title">${topMainTitle}</div>
+      ${topSubTitle ? `<div class="top-subtitle">${topSubTitle}</div>` : ""}
+    </div>
+    <button class="close-btn" onclick="window.close()">창 닫기 ✕</button>
+  </header>
+  <main class="workspace">
+    ${panelsHtml}
+  </main>
+</body>
+</html>`;
+
+      viewerWin.document.open();
+      viewerWin.document.write(viewerHtml);
+      viewerWin.document.close();
+    }
+
+    // 5. 하단 문서 박스 렌더링
     const docGrid = document.getElementById("docGrid");
     docGrid.style.gridTemplateColumns = `repeat(${CONFIG.columns}, 1fr)`;
 
     CONFIG.documents.forEach((doc) => {
-      const card = document.createElement("a");
+      const card = document.createElement("button");
+      card.type = "button";
       card.className = "doc-card";
-      card.href = doc.url;
-      card.target = "_blank";
-      card.rel = "noopener noreferrer";
+      card.addEventListener("click", () => openDocumentViewer(doc));
 
-      let html = "";
-      if (doc.badge) {
-        html += `<span class="doc-badge">${doc.badge}</span>`;
-      }
+      const fileCount = Math.min((doc.files || []).length, 2);
+      const countLabel = fileCount === 2 ? "문서 2개 (좌·우 비교)" : "문서 1개";
+
+      let html = `<div class="doc-header-row">`;
+      html += doc.badge ? `<span class="doc-badge">${doc.badge}</span>` : `<span></span>`;
+      html += `<span class="doc-count-tag">${countLabel}</span>`;
+      html += `</div>`;
       html += `<div class="doc-title">${doc.title}</div>`;
       if (doc.desc) {
         html += `<div class="doc-desc">${doc.desc}</div>`;
