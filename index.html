@@ -190,8 +190,8 @@
 
       // 맨 위 영상 설정 (유튜브 주소 또는 같은 폴더 내 .mp4 파일명)
       video: {
-        url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-        caption: "안내 영상 제목을 여기에 입력하세요"
+        url: "toeic.mp4",
+        caption: "토익 공부 효율화 시연"
       },
 
       // 하단 문서 박스 열(Column) 개수 (기본 2열)
@@ -203,24 +203,25 @@
       // - files: 1개 등록 시 정중앙 배치 / 2개 등록 시 좌·우 양쪽 분할 배치
       documents: [
         {
-          badge: "문서 01",
+          badge: "공정위 의결 분석",
           title: "개인회생 신청서 양식 보기",
           desc: "문서가 1개 등록되어 새 창 정중앙에서 열립니다.",
-          viewerTitle: "2026년 개인회생 개시신청서 표준 양식",
-          viewerSubtitle: "인쇄 또는 다운로드 후 빈칸을 작성해 주세요.",
+          viewerTitle: "공정위 의결 원문",
+          viewerSubtitle: "",
           files: [
-            { name: "신청서 양식.pdf", url: "doc1.pdf" }
+            { name: "1. 공정위 의결.pdf", url: "공정위 의결.pdf" },
+            { name: "2. 공정위 분석.pdf", url: "공정위 분석.pdf" }
           ]
         },
         {
           badge: "문서 02",
-          title: "원본 · 작성예시 양쪽 비교하기",
+          title: "개인회생 파산 자가진단",
           desc: "문서가 2개 등록되어 새 창 좌·우 양쪽에서 동시에 열립니다.",
-          viewerTitle: "재산목록 빈 양식(좌) 및 작성 예시(우)",
-          viewerSubtitle: "우측 작성 예시를 참고하여 좌측 양식을 확인하세요.",
+          viewerTitle: "자가진단 페이지(좌) 및 html 구성 코드(우)",
+          viewerSubtitle: "",
           files: [
-            { name: "1. 재산목록 빈 양식", url: "doc2_left.pdf" },
-            { name: "2. 재산목록 작성 예시", url: "doc2_right.pdf" }
+            { name: "1. 자가진단", url: "https://leelaw-gif.github.io/hsps/" },
+            { name: "2. 자가진단 코드", url: "code.pdf" }
           ]
         }
       ]
