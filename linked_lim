@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>자료 및 영상 모음</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+      background-color: #f4f5f7;
+      color: #191f28;
+      padding: 36px 20px 60px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* 상단 페이지 제목 */
+    .page-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: #191f28;
+    }
+
+    .page-subtitle {
+      margin-top: 8px;
+      font-size: 14.5px;
+      color: #6b7684;
+    }
+
+    /* 맨 위 영상 재생 박스 (16:9 비율 유지) */
+    .video-section {
+      background-color: #ffffff;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+      margin-bottom: 24px;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 비율 */
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #000000;
+    }
+
+    .video-wrapper iframe,
+    .video-wrapper video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-caption {
+      margin-top: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #333d4b;
+      padding: 0 4px;
+    }
+
+    /* 하단 문서 박스 그리드 (기본 2열, CONFIG에서 변경 가능) */
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    /* 화면이 매우 좁은 모바일(560px 이하)에서는 1열로 자동 정렬 */
+    @media (max-width: 560px) {
+      .doc-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    .doc-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 22px 20px;
+      text-decoration: none;
+      color: #191f28;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      min-height: 110px;
+    }
+
+    .doc-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      border-color: #3182f6;
+    }
+
+    .doc-card:active {
+      transform: scale(0.99);
+    }
+
+    .doc-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 600;
+      color: #3182f6;
+      background-color: #eef6ff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .doc-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    .doc-desc {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: #6b7684;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- 1. 상단 제목 -->
+    <header class="page-header">
+      <h1 id="pageTitle" class="page-title"></h1>
+      <p id="pageSubtitle" class="page-subtitle"></p>
+    </header>
+
+    <!-- 2. 맨 위 영상 영역 -->
+    <section id="videoSection" class="video-section">
+      <div id="videoWrapper" class="video-wrapper"></div>
+      <div id="videoCaption" class="video-caption"></div>
+    </section>
+
+    <!-- 3. 영상 아래 문서 박스 영역 -->
+    <section id="docGrid" class="doc-grid"></section>
+  </main>
+
+  <script>
+    // =================================================================
+    // [설정 영역] 이 부분만 수정하면 제목, 영상, 행/열, 문서 박스가 자동 반영됩니다.
+    // =================================================================
+    const CONFIG = {
+      // 1. 페이지 상단 제목 및 부제목 (부제목이 필요 없으면 "" 로 비워두세요)
+      title: "업무 안내 및 문서 뷰어 모음",
+      subtitle: "상단 영상을 확인한 뒤 아래 문서를 선택해 열람하세요.",
+
+      // 2. 맨 위 영상 설정
+      // - 유튜브 URL (일반 링크, 공유 링크 youtu.be, 쇼츠 모두 자동 변환됨)
+      // - 또는 같은 폴더에 올린 직접 재생 영상 파일명 (예: "intro.mp4")
+      video: {
+        url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        caption: "안내 영상 제목을 여기에 입력하세요"
+      },
+
+      // 3. 하단 문서 박스 열(Column) 개수 설정 (기본 2열 -> 3열로 바꾸려면 3으로 수정)
+      columns: 2,
+
+      // 4. 문서 뷰어 URL 박스 목록 (기본 2개 = 1행 2열)
+      // 아래 { ... } 블록을 복사해서 추가하면 자동으로 다음 행(2행, 3행...)이 생성됩니다.
+      documents: [
+        {
+          badge: "문서 01",
+          title: "첫 번째 문서 뷰어 제목",
+          desc: "문서에 대한 간단한 설명 (필요 없으면 비워두세요)",
+          url: "https://example.com/doc1"
+        },
+        {
+          badge: "문서 02",
+          title: "두 번째 문서 뷰어 제목",
+          desc: "클릭 시 새 창에서 문서 뷰어가 열립니다",
+          url: "https://example.com/doc2"
+        }
+      ]
+    };
+    // =================================================================
+
+    // 1. 제목 렌더링
+    document.getElementById("pageTitle").textContent = CONFIG.title;
+    const subtitleEl = document.getElementById("pageSubtitle");
+    if (CONFIG.subtitle) {
+      subtitleEl.textContent = CONFIG.subtitle;
+    } else {
+      subtitleEl.style.display = "none";
+    }
+
+    // 2. 영상 렌더링 (유튜브 주소 자동 임베드 변환 및 MP4 직접 재생 지원)
+    const videoWrapper = document.getElementById("videoWrapper");
+    const videoUrl = CONFIG.video.url.trim();
+
+    function getYoutubeEmbedUrl(url) {
+      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+      const match = url.match(regExp);
+      return match ? `https://www.youtube.com/embed/${match[1]}` : null;
+    }
+
+    const ytEmbed = getYoutubeEmbedUrl(videoUrl);
+    if (ytEmbed) {
+      videoWrapper.innerHTML = `<iframe src="${ytEmbed}" title="영상 플레이어" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    } else if (videoUrl.match(/\.(mp4|webm|ogg)$/i)) {
+      videoWrapper.innerHTML = `<video src="${videoUrl}" controls playsinline></video>`;
+    } else {
+      // 구글 드라이브 미리보기 링크 등 기타 임베드 URL 대응
+      videoWrapper.innerHTML = `<iframe src="${videoUrl}" title="영상 플레이어" allowfullscreen></iframe>`;
+    }
+
+    const captionEl = document.getElementById("videoCaption");
+    if (CONFIG.video.caption) {
+      captionEl.textContent = CONFIG.video.caption;
+    } else {
+      captionEl.style.display = "none";
+    }
+
+    // 3. 하단 문서 박스 및 열(Column) 수 렌더링
+    const docGrid = document.getElementById("docGrid");
+    docGrid.style.gridTemplateColumns = `repeat(${CONFIG.columns}, 1fr)`;
+
+    CONFIG.documents.forEach((doc) => {
+      const card = document.createElement("a");
+      card.className = "doc-card";
+      card.href = doc.url;
+      card.target = "_blank";
+      card.rel = "noopener noreferrer";
+
+      let html = "";
+      if (doc.badge) {
+        html += `<span class="doc-badge">${doc.badge}</span>`;
+      }
+      html += `<div class="doc-title">${doc.title}</div>`;
+      if (doc.desc) {
+        html += `<div class="doc-desc">${doc.desc}</div>`;
+      }
+
+      card.innerHTML = html;
+      docGrid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
